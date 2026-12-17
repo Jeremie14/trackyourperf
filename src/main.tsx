@@ -1,5 +1,5 @@
 /*
-* \brief Do the link between the pages
+* \brief Make the connections(link) between the pages
 * */
 
 import { StrictMode } from 'react'

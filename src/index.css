@@ -17,3 +17,13 @@ body {
     background-color: #222222;
     font-family: Arial, sans-serif;
 }
+
+/*:root {
+    --background: #0c0c14;
+    --surface: #191727;
+    --primary: #8b6cf5;
+    --primary-light: #b6a2ff;
+    --text: #f5f5f5;
+    --text-muted: #9c9bb0;
+    --border: rgba(155, 124, 255, 0.18);
+}*/
