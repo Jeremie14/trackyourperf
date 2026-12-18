@@ -25,7 +25,7 @@ function Login() {
             return
         }
 
-        console.log(isLogin ? 'Login submitted' : 'Signup submitted')
+        navigate('/dashboard', { replace: true })
     }
 
     function switchMode(loginMode: boolean) {
