@@ -1,0 +1,20 @@
+/**
+* General style for the whole app
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+    background-color: #0c0c14;
+    font-family: Arial, sans-serif;
+    min-width: 320px;
+}
