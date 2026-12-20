@@ -1,7 +1,5 @@
-
 .db-app {
     --background: #0c0c14;
-    --sidebar: #101019;
     --surface: #191727;
     --surface-hover: #211d33;
     --input-background: #100f1a;
@@ -14,7 +12,6 @@
     --border-hover: rgba(155, 124, 255, 0.45);
     --danger: #f87171;
     --success: #4ade80;
-    --sidebar-width: 250px;
 
     display: flex;
     width: 100%;
@@ -57,112 +54,6 @@
 .db-app textarea,
 .db-app select {
     -webkit-tap-highlight-color: transparent;
-}
-
-.db-sidebar {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    width: var(--sidebar-width);
-    height: 100vh;
-    height: 100dvh;
-    padding: 32px 18px 22px;
-    background-color: var(--sidebar);
-    border-right: 1px solid var(--border);
-    overflow-y: auto;
-    z-index: 20;
-}
-
-.db-brand {
-    display: block;
-    width: fit-content;
-    padding: 0;
-    margin: 0 0 55px 15px;
-    background: none;
-    border: none;
-    color: var(--text);
-    font-size: 29px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-}
-
-.db-brand span {
-    color: var(--primary-light);
-    text-shadow: 0 0 22px rgba(139, 108, 245, 0.5);
-}
-
-.db-navigation {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.db-nav-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 49px;
-    padding: 13px 15px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    color: var(--text-muted);
-    font-size: 14px;
-    font-weight: 500;
-    text-align: left;
-    transition:
-            background-color 0.2s ease,
-            color 0.2s ease,
-            border-color 0.2s ease;
-}
-
-.db-nav-item svg {
-    flex-shrink: 0;
-}
-
-.db-nav-item:hover {
-    background-color: rgba(139, 108, 245, 0.07);
-    color: var(--text);
-}
-
-.db-nav-item.active {
-    background: linear-gradient(
-            90deg,
-            rgba(139, 108, 245, 0.2),
-            rgba(139, 108, 245, 0.06)
-    );
-    border-color: rgba(139, 108, 245, 0.15);
-    color: var(--primary-light);
-    font-weight: 600;
-}
-
-.db-nav-item.active::before {
-    position: absolute;
-    top: 10px;
-    bottom: 10px;
-    left: 0;
-    width: 3px;
-    border-radius: 0 4px 4px 0;
-    background-color: var(--primary);
-    box-shadow: 0 0 12px rgba(139, 108, 245, 0.7);
-    content: '';
-}
-
-.db-sidebar-bottom {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-}
-
-.db-logout:hover {
-    background-color: rgba(248, 113, 113, 0.08);
-    border-color: rgba(248, 113, 113, 0.12);
-    color: var(--danger);
 }
 
 .db-workspace {
@@ -1268,23 +1159,19 @@
     flex: 1;
 }
 
-.db-sidebar,
 .db-modal {
     scrollbar-width: thin;
     scrollbar-color: rgba(139, 108, 245, 0.3) transparent;
 }
 
-.db-sidebar::-webkit-scrollbar,
 .db-modal::-webkit-scrollbar {
     width: 6px;
 }
 
-.db-sidebar::-webkit-scrollbar-track,
 .db-modal::-webkit-scrollbar-track {
     background-color: transparent;
 }
 
-.db-sidebar::-webkit-scrollbar-thumb,
 .db-modal::-webkit-scrollbar-thumb {
     background-color: rgba(139, 108, 245, 0.3);
     border-radius: 10px;
@@ -1330,10 +1217,6 @@
 }
 
 @media (min-width: 1600px) {
-    .db-app {
-        --sidebar-width: 270px;
-    }
-
     .db-main {
         padding: 48px;
     }
@@ -1348,15 +1231,6 @@
 }
 
 @media (max-width: 1200px) {
-    .db-app {
-        --sidebar-width: 220px;
-    }
-
-    .db-sidebar {
-        padding-right: 14px;
-        padding-left: 14px;
-    }
-
     .db-main {
         padding: 32px 28px;
     }
@@ -1376,22 +1250,6 @@
 }
 
 @media (max-width: 900px) {
-    .db-app {
-        --sidebar-width: 190px;
-    }
-
-    .db-brand {
-        margin-left: 10px;
-        font-size: 26px;
-    }
-
-    .db-nav-item {
-        gap: 10px;
-        padding-right: 10px;
-        padding-left: 10px;
-        font-size: 13px;
-    }
-
     .db-main {
         padding: 28px 22px;
     }
@@ -1427,59 +1285,6 @@
 }
 
 @media (max-width: 700px) {
-    .db-app {
-        --sidebar-width: 70px;
-    }
-
-    .db-sidebar {
-        align-items: center;
-        padding: 24px 9px 18px;
-    }
-
-    .db-brand {
-        width: 100%;
-        margin: 0 0 40px;
-        font-size: 0;
-        text-align: center;
-    }
-
-    .db-brand::before {
-        color: var(--text);
-        font-size: 25px;
-        content: 'C';
-    }
-
-    .db-brand span {
-        font-size: 25px;
-    }
-
-    .db-navigation {
-        width: 100%;
-        gap: 12px;
-    }
-
-    .db-nav-item {
-        justify-content: center;
-        width: 100%;
-        min-height: 48px;
-        padding: 12px;
-    }
-
-    .db-nav-item span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-    }
-
-    .db-sidebar-bottom {
-        width: 100%;
-    }
-
     .db-topbar {
         min-height: 68px;
         padding: 12px 18px;
@@ -1539,29 +1344,6 @@
 }
 
 @media (max-width: 480px) {
-    .db-app {
-        --sidebar-width: 58px;
-    }
-
-    .db-sidebar {
-        padding: 20px 6px 14px;
-    }
-
-    .db-brand::before,
-    .db-brand span {
-        font-size: 22px;
-    }
-
-    .db-nav-item {
-        min-height: 43px;
-        padding: 10px;
-    }
-
-    .db-nav-item svg {
-        width: 19px;
-        height: 19px;
-    }
-
     .db-topbar {
         gap: 10px;
         padding: 12px;
