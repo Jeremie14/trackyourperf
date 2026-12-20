@@ -2,9 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Icon, { type BoardType } from '../components/Icon'
 import SideBar, { type Page } from '../components/SideBar'
+import TopBar, { type Language } from '../components/TopBar'
 import './DashBoard.css'
-
-type Language = 'en' | 'fr'
 
 type DistanceUnit = 'km' | 'mi' | 'm'
 
@@ -1159,66 +1158,14 @@ function DashBoard() {
 
             <div className="db-workspace">
 
-                <header className="db-topbar">
-
-                    <div className="db-breadcrumb">
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                changePage(
-                                    selectedBoard
-                                        ? 'boards'
-                                        : activePage
-                                )
-                            }
-                        >
-                            {t[activePage]}
-                        </button>
-
-                        {selectedBoard && (
-                            <>
-                                <Icon name="arrowRight" size={14} />
-
-                                <span>{selectedBoard.name}</span>
-                            </>
-                        )}
-
-                    </div>
-
-                    <div className="db-topbar-actions">
-
-                        <div className="db-language-selector">
-
-                            <Icon name="globe" size={18} />
-
-                            <select
-                                aria-label={t.language}
-                                value={language}
-                                onChange={event =>
-                                    changeLanguage(
-                                        event.target.value as Language
-                                    )
-                                }
-                            >
-                                <option value="en">EN</option>
-                                <option value="fr">FR</option>
-                            </select>
-
-                        </div>
-
-                        <button
-                            type="button"
-                            className="db-profile-button"
-                            aria-label={t.profile}
-                            onClick={() => changePage('profile')}
-                        >
-                            <Icon name="profile" size={21} />
-                        </button>
-
-                    </div>
-
-                </header>
+                <TopBar
+                    activePage={activePage}
+                    selectedBoard={selectedBoard}
+                    language={language}
+                    labels={t}
+                    onPageChange={changePage}
+                    onLanguageChange={changeLanguage}
+                />
 
                 <main className="db-main">
 

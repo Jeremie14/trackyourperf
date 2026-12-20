@@ -1,0 +1,180 @@
+.db-topbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 80px;
+    padding: 16px 38px;
+    background-color: rgba(12, 12, 20, 0.85);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    z-index: 15;
+}
+
+.db-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.db-breadcrumb button {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.db-breadcrumb button:hover {
+    color: var(--primary-light);
+}
+
+.db-breadcrumb svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.db-breadcrumb span {
+    overflow: hidden;
+    color: var(--text);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.db-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 22px;
+}
+
+.db-language-selector {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-muted);
+}
+
+.db-language-selector select {
+    padding: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.db-language-selector select option {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.db-profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    background: linear-gradient(
+            145deg,
+            rgba(139, 108, 245, 0.2),
+            rgba(139, 108, 245, 0.05)
+    );
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    color: var(--primary-light);
+    transition:
+            background-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.db-profile-button:hover {
+    background-color: rgba(139, 108, 245, 0.2);
+    box-shadow: 0 0 20px rgba(139, 108, 245, 0.2);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1200px) {
+    .db-topbar {
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+}
+
+@media (max-width: 900px) {
+    .db-topbar {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .db-topbar {
+        min-height: 68px;
+        padding: 12px 18px;
+    }
+
+    .db-topbar-actions {
+        gap: 12px;
+    }
+
+    .db-profile-button {
+        width: 37px;
+        height: 37px;
+    }
+}
+
+@media (max-width: 480px) {
+    .db-topbar {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .db-breadcrumb,
+    .db-breadcrumb button {
+        font-size: 12px;
+    }
+
+    .db-breadcrumb {
+        gap: 5px;
+    }
+
+    .db-language-selector {
+        gap: 2px;
+    }
+
+    .db-language-selector svg {
+        display: none;
+    }
+
+    .db-topbar-actions {
+        gap: 8px;
+    }
+
+    .db-profile-button {
+        width: 33px;
+        height: 33px;
+    }
+
+    .db-profile-button svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .db-profile-button:hover {
+        transform: none;
+    }
+}
